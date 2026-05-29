@@ -1,3 +1,4 @@
+
 const produtos = [
     { id: 1, nome: "Teclado Gamer", categoria: "Periféricos", preco: 120.90 },
     { id: 2, nome: "Mouse Sem Fio", categoria: "Periféricos", preco: 89.90 },
@@ -12,97 +13,108 @@ const ordenacao = document.getElementById("ordenacao");
 const listaProdutos = document.getElementById("listaProdutos");
 
 function mostrarProdutos() {
+
+    // FILTRO DE BUSCA
+
     // pega o valor digitado na busca e converte para minúsculo
     let textoBusca = campoBusca.value.toLowerCase();
 
     // percorre a lista de produtos e valida se existe o nome buscado no filtro(input) dentro da lista de produtos
-    // includes -> valida se existe o texto buscado dentro da lista de produtos.
-    let produtosFiltrados = produtos.filter(produto => produto.nome.toLowerCase().includes(textoBusca));
+    // includes -> valida se existe o texto buscado dentro da lista de produtos
+    let produtosFiltrados = produtos.filter(produto => produto.nome.toLowerCase().includes(textoBusca))
 
-    // Filtro de ordenação (select)
-    
-    // Verifica se a opção selecionada é "Nome A-Z"
+    // FILTRO DE ORDENAÇÃO (select)
+
+    // Verificar se a opção selecionada é "Nome A-Z"
     if(ordenacao.value === "nome-az") {
 
-        // Ordena o array de produtos
+        // ordena o array de produtos
         produtosFiltrados.sort((a, b) => {
 
-            // localeCompare retorna:
+            // localeCompare -> faz uma comparação linguistica mais correta 
             // negativo -> A vem antes
             // positivo -> B vem antes
             // 0 -> são iguais
             return a.nome.localeCompare(b.nome);
-
         })
     }
 
     // Verifica se a opção é "nome Z-A"
     if(ordenacao.value === "nome-za") {
 
-        //Ordena invertendo a comparação
-        produtosFiltrados.sort((a,b) => {
-            // trocamos a ordem (b com a)
-            // isso faz inverter (Z-A)
+        // ordena o array de produtos
+        produtosFiltrados.sort((a, b) => {
+
+            // localeCompare -> faz uma comparação linguistica mais correta 
+            // negativo -> A vem antes
+            // positivo -> B vem antes
+            // 0 -> são iguais
             return b.nome.localeCompare(a.nome);
         })
     }
 
-    // Verifica se é "menor preço"
+    // Verificar se é o menor preço
     if(ordenacao.value === "preco-menor") {
-        
-        // Ordena pelos preços (números)
+
+        // Ordena pelos preços 
         produtosFiltrados.sort((a, b) => {
+
             // subtrai os valores:
             // se der negativo -> a vem antes do b (menor preço)
             // se der positivo -> b vem antes
             return a.preco - b.preco;
+
         })
     }
 
-    // Verifica se é "maior preço"
+    // Verificar se é o maior preço
     if(ordenacao.value === "preco-maior") {
 
-        // Ordena do maior para o menor
+        // Ordena pelos preços 
         produtosFiltrados.sort((a, b) => {
 
-            // Inverte a subtração:
-            // agora o maior valor vem primeiro
+            // subtrai os valores:
+            // se der negativo -> b vem antes do a (maior preço)
+            // se der positivo -> a vem antes
             return b.preco - a.preco;
         })
     }
 
-    // Limpar a tela
+    // Limpa a tela para mostrar os produtos filtrados
     listaProdutos.innerHTML = "";
 
-    // Se não encontrar nenhum produto
     if(produtosFiltrados.length === 0) {
         listaProdutos.innerHTML = "<p class='mensagem'> Nenhum produto encontrado.</p>"
+        // return serve para quebrar o sistema aqui
+        // não executa mais nada pra baixo dessa função
         return;
     }
 
-
-    // Cria o card de produto para cada produto
+    // criar o card de produto para cada produto
     for(let i = 0; i < produtosFiltrados.length; i++) {
         let produto = produtosFiltrados[i];
 
-        listaProdutos.innerHTML += 
-            "<div class='card'>" +
-                "<h2>" + produto.nome + "</h2>" +
-                "<p> Categoria: " + produto.categoria + "</p>" +
-                "<p class='preco'>R$ " + produto.preco.toFixed(2).replace(".", ",") + "</p>" +
-            "</div>";
+        listaProdutos.innerHTML += `
+            <div class='card'>
+                <h2>${produto.nome}</h2>
+                <p>Categoria: ${produto.categoria}</p>
+                <p class='preco'>R$ ${produto.preco.toFixed(2).replace(".", ",")}</p>
+            </div>
+        `
     }
 }
 
 // Eventos
+// evento que dispara o input quando digitamos
 campoBusca.addEventListener("input", () => {
     mostrarProdutos();
 })
 
+// evento que dispara o select quando trocamos as options
 ordenacao.addEventListener("change", () => {
     mostrarProdutos();
 })
 
-
 // iniciando na tela, chamando a função de mostrar produtos
+// renderizando produtos -> renderizar: mostrar na tela
 mostrarProdutos();

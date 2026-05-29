@@ -1,8 +1,7 @@
-
 body {
     background-color: #F4F6F8;
     max-width: 1000px;
-    margin: 0 auto; /* essa margem centraliza os elementos*/
+    margin: 0 auto; /* essa margem centraliza os elementos */
     padding: 30px;
 }
 
@@ -13,7 +12,7 @@ h1 {
 
 .filtros {
     display: flex;
-    gap: 20px;
+    gap: 20px; /* só funciona com o flex ativado e da espaço no meio dos elementos */
     margin-bottom: 25px;
 }
 
@@ -21,13 +20,14 @@ input, select {
     padding: 12px;
     border: 1px solid #CCCCCC;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 16px; /* tamanho da fonte (do texto do input e do select) */
 }
 
 input {
-    flex: 1;
+    flex: 1; /* diz para o elemento crescer e ocupar todo o espaço livre disponível */
     min-width: 250px;
 }
+
 
 .card {
     background-color: #FFFFFF;
